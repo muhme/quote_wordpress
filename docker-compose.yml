@@ -26,6 +26,8 @@ services:
             - ./scripts:/var/www/html/wp-content/plugins/random-quote-zitat-service/scripts
             - ./languages:/var/www/html/wp-content/plugins/random-quote-zitat-service/languages
             - ./random-quote-zitat-service.php:/var/www/html/wp-content/plugins/random-quote-zitat-service/random-quote-zitat-service.php
+            # must-use plugin to stub the API's 404 answer in test, as real 404s trigger fail2ban on the API server
+            - ./misc/stub_no_quote_found.php:/var/www/html/wp-content/mu-plugins/stub_no_quote_found.php
         ports:
             - '4080:80'
         depends_on:
@@ -50,6 +52,8 @@ services:
             - ./scripts:/var/www/html/wp-content/plugins/random-quote-zitat-service/scripts
             - ./languages:/var/www/html/wp-content/plugins/random-quote-zitat-service/languages
             - ./random-quote-zitat-service.php:/var/www/html/wp-content/plugins/random-quote-zitat-service/random-quote-zitat-service.php
+            # must-use plugin to stub the API's 404 answer in test, as real 404s trigger fail2ban on the API server
+            - ./misc/stub_no_quote_found.php:/var/www/html/wp-content/mu-plugins/stub_no_quote_found.php
         ports:
             - '4084:80'
         depends_on:

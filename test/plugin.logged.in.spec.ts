@@ -10,6 +10,7 @@ import {
 	checkQuote,
 	checkNoQuoteFound,
 	createPostWithPlugin,
+	stubNoQuoteFound,
 } from './testHelper';
 
 // zitat-service user 'heikoAdmin' (id 1) has exactly one quote in each language
@@ -187,6 +188,8 @@ test.describe( 'Frontend – Widget', () => {
 	} );
 
 	test( '404 (no quote found)', async ( { editor, page, admin } ) => {
+		// don't let the API send real 404s, as they trigger fail2ban on the API server
+		await stubNoQuoteFound( page );
 		const postId = await createPostWithPlugin(
 			editor,
 			admin,

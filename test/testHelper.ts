@@ -135,6 +135,36 @@ async function checkNoQuoteFound( page: Page, postId: number | null ) {
 export { checkNoQuoteFound };
 
 /**
+ * Stub the browser's quote request for the not existing userId 4711 with the API's 404 "No quote found" answer.
+ *
+ * Real 404 responses from api.zitat-service.de count for its fail2ban jail apache-404-probe (20 x 404 in 120 s)
+ * and get the test IP banned. The PHP frontend request is stubbed in the must-use plugin misc/stub_no_quote_found.php.
+ * Has to be called before createPostWithPlugin(), as the block editor already fetches the quote.
+ *
+ * @param page - to be passed from WordPress utils for Playwright
+ */
+async function stubNoQuoteFound( page: Page ) {
+	await page.route(
+		/^https:\/\/api\.zitat-service\.de\/v1\/quote\?.*[?&]userId=4711(&|$)/,
+		( route ) =>
+			route.fulfill( {
+				status: 404,
+				contentType: 'application/json; charset=utf-8',
+				headers: { 'Access-Control-Allow-Origin': '*' },
+				body: JSON.stringify( {
+					error: {
+						statusCode: 404,
+						name: 'NotFoundError',
+						message:
+							'No quote found for given parameters (stubbed in Playwright test).',
+					},
+				} ),
+			} )
+	);
+}
+export { stubNoQuoteFound };
+
+/**
  * Creates a post with [zitat_service] block widget plugin and given parameters e.g. language="de" in backend.
  *
  * Does it simplified as with code editor (not selecting values in the GUI).

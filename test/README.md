@@ -118,8 +118,13 @@ See [Playwright command line options](https://playwright.dev/docs/test-cli).
 
 ### Trouble-Shooting
 
-The tests use the live zitat-service API (no mock/stub), so occasional flaky failures can happen because of network
+The tests use the live zitat-service API, so occasional flaky failures can happen because of network
 latency, temporary API errors, or backend load.
+Only the test `404 (no quote found)` is stubbed: real 404 responses from the API count for the fail2ban jail
+`apache-404-probe` on the API server and get the test IP banned. The browser request in the block editor is stubbed
+with Playwright `page.route()` and the PHP frontend request with the must-use plugin `misc/stub_no_quote_found.php`
+(mounted into both WordPress containers by `docker-compose.yml`, please recreate the containers with
+`docker compose up -d` after updating).
 If some test(s) fail a second run with PlayWright option `--last-failed` is executed.
 Additionally you can try the following:
 
