@@ -37,6 +37,15 @@
 		"linkify-it": "^5.0.2",
 		"webpack-dev-server": "^5.2.2",
 		"minimatch": "^3.1.5",
-		"serialize-javascript": "^7.0.4"
+		"serialize-javascript": "^7.0.4",
+		"terser": "^5.51.4",
+		"websocket-driver": "^0.8.3",
+		"markdownlint-cli": {
+			"js-yaml": "^5.4.1",
+			"smol-toml": "^1.9.0"
+		},
+		"micromark-extension-math": {
+			"katex": "^0.18.2"
+		}
 	}
 }
