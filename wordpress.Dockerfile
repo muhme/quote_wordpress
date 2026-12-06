@@ -7,8 +7,8 @@
 
 # Use the latest default WordPress Docker image
 # FROM wordpress
-# 2 July 2026: The current WordPress version is 6.9 and we would like to test PHP 8.5
-FROM wordpress:7.0-php8.5-apache
+# 6 December 2026: The current WordPress version is 7.1 and we would like to test PHP 8.5
+FROM wordpress:7.1-php8.5-apache
 
 # Use MSMTP as sendmail compatible SMTP client and deliver emails to maildev:1025
 RUN apt-get update -qq && apt-get upgrade -yqq  && apt-get install -y msmtp
